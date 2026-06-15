@@ -162,7 +162,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L61",
       "id": "tests_test_async_template_method_testasyncteardownonerror",
-      "community": 16,
+      "community": 6,
       "norm_label": "testasyncteardownonerror"
     },
     {
@@ -180,7 +180,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L73",
       "id": "tests_test_async_template_method_testasyncerrorpropagation",
-      "community": 18,
+      "community": 16,
       "norm_label": "testasyncerrorpropagation"
     },
     {
@@ -198,7 +198,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L85",
       "id": "tests_test_async_template_method_testasyncreturnvalue",
-      "community": 6,
+      "community": 18,
       "norm_label": "testasyncreturnvalue"
     },
     {
@@ -225,7 +225,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L101",
       "id": "tests_test_async_template_method_testasyncdefaultctx",
-      "community": 6,
+      "community": 17,
       "norm_label": "testasyncdefaultctx"
     },
     {
@@ -333,7 +333,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L220",
       "id": "tests_test_async_template_method_testasyncteardownraises",
-      "community": 17,
+      "community": 6,
       "norm_label": "testasyncteardownraises"
     },
     {
@@ -396,7 +396,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L62",
       "id": "tests_test_async_template_method_rationale_62",
-      "community": 16,
+      "community": 6,
       "norm_label": "test 2: teardown is called even when execute raises."
     },
     {
@@ -405,7 +405,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L74",
       "id": "tests_test_async_template_method_rationale_74",
-      "community": 18,
+      "community": 16,
       "norm_label": "test 3: the original exception from execute propagates after teardown."
     },
     {
@@ -414,7 +414,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L86",
       "id": "tests_test_async_template_method_rationale_86",
-      "community": 6,
+      "community": 18,
       "norm_label": "test 4: return value from execute is forwarded by __call__."
     },
     {
@@ -423,7 +423,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L102",
       "id": "tests_test_async_template_method_rationale_102",
-      "community": 6,
+      "community": 17,
       "norm_label": "test 5: calling with no ctx creates an empty dict."
     },
     {
@@ -468,7 +468,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L221",
       "id": "tests_test_async_template_method_rationale_221",
-      "community": 17,
+      "community": 6,
       "norm_label": "test 10: when teardown raises and execute succeeded, teardown exception propagat"
     },
     {
@@ -1415,9 +1415,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/template-pattern/conftest.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "template_pattern_conftest_rationale_1",
-      "target": "users_concrain_aethon_infra_api_template_pattern_conftest_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_template_pattern_conftest_py"
     },
     {
       "relation": "rationale_for",
@@ -1615,9 +1615,9 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L192",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_async_template_method_py",
-      "target": "tests_test_async_template_method_testasyncsetupraises",
-      "confidence_score": 1.0
+      "target": "tests_test_async_template_method_testasyncsetupraises"
     },
     {
       "relation": "contains",
@@ -1625,9 +1625,9 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L196",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_async_template_method_py",
-      "target": "tests_test_async_template_method_test_teardown_not_called_on_setup_error",
-      "confidence_score": 1.0
+      "target": "tests_test_async_template_method_test_teardown_not_called_on_setup_error"
     },
     {
       "relation": "contains",
@@ -1635,9 +1635,9 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L220",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_async_template_method_py",
-      "target": "tests_test_async_template_method_testasyncteardownraises",
-      "confidence_score": 1.0
+      "target": "tests_test_async_template_method_testasyncteardownraises"
     },
     {
       "relation": "contains",
@@ -1645,9 +1645,9 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L224",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_async_template_method_py",
-      "target": "tests_test_async_template_method_test_teardown_exception_propagates_on_success",
-      "confidence_score": 1.0
+      "target": "tests_test_async_template_method_test_teardown_exception_propagates_on_success"
     },
     {
       "relation": "contains",
@@ -1655,9 +1655,9 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L246",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_async_template_method_py",
-      "target": "tests_test_async_template_method_test_both_raise_teardown_wins",
-      "confidence_score": 1.0
+      "target": "tests_test_async_template_method_test_both_raise_teardown_wins"
     },
     {
       "relation": "rationale_for",
@@ -1982,9 +1982,9 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L193",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_async_template_method_rationale_193",
-      "target": "tests_test_async_template_method_testasyncsetupraises",
-      "confidence_score": 1.0
+      "target": "tests_test_async_template_method_testasyncsetupraises"
     },
     {
       "relation": "rationale_for",
@@ -1992,9 +1992,9 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L221",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_async_template_method_rationale_221",
-      "target": "tests_test_async_template_method_testasyncteardownraises",
-      "confidence_score": 1.0
+      "target": "tests_test_async_template_method_testasyncteardownraises"
     },
     {
       "relation": "contains",
@@ -2102,9 +2102,9 @@
       "source_file": "tests/test_template_method.py",
       "source_location": "L186",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_method_py",
-      "target": "tests_test_template_method_testsetupraises",
-      "confidence_score": 1.0
+      "target": "tests_test_template_method_testsetupraises"
     },
     {
       "relation": "contains",
@@ -2112,9 +2112,9 @@
       "source_file": "tests/test_template_method.py",
       "source_location": "L213",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_method_py",
-      "target": "tests_test_template_method_testteardownraises",
-      "confidence_score": 1.0
+      "target": "tests_test_template_method_testteardownraises"
     },
     {
       "relation": "rationale_for",
@@ -2519,9 +2519,9 @@
       "source_file": "tests/test_template_method.py",
       "source_location": "L189",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_method_testsetupraises",
-      "target": "tests_test_template_method_testsetupraises_test_teardown_not_called_on_setup_error",
-      "confidence_score": 1.0
+      "target": "tests_test_template_method_testsetupraises_test_teardown_not_called_on_setup_error"
     },
     {
       "relation": "rationale_for",
@@ -2529,9 +2529,9 @@
       "source_file": "tests/test_template_method.py",
       "source_location": "L187",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_method_rationale_187",
-      "target": "tests_test_template_method_testsetupraises",
-      "confidence_score": 1.0
+      "target": "tests_test_template_method_testsetupraises"
     },
     {
       "relation": "method",
@@ -2539,9 +2539,9 @@
       "source_file": "tests/test_template_method.py",
       "source_location": "L216",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_method_testteardownraises",
-      "target": "tests_test_template_method_testteardownraises_test_teardown_exception_propagates_on_success",
-      "confidence_score": 1.0
+      "target": "tests_test_template_method_testteardownraises_test_teardown_exception_propagates_on_success"
     },
     {
       "relation": "method",
@@ -2549,9 +2549,9 @@
       "source_file": "tests/test_template_method.py",
       "source_location": "L237",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_method_testteardownraises",
-      "target": "tests_test_template_method_testteardownraises_test_both_raise_teardown_wins",
-      "confidence_score": 1.0
+      "target": "tests_test_template_method_testteardownraises_test_both_raise_teardown_wins"
     },
     {
       "relation": "rationale_for",
@@ -2559,9 +2559,9 @@
       "source_file": "tests/test_template_method.py",
       "source_location": "L214",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_method_rationale_214",
-      "target": "tests_test_template_method_testteardownraises",
-      "confidence_score": 1.0
+      "target": "tests_test_template_method_testteardownraises"
     },
     {
       "relation": "rationale_for",
@@ -2569,9 +2569,9 @@
       "source_file": "tests/test_template_method.py",
       "source_location": "L238",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "tests_test_template_method_rationale_238",
-      "target": "tests_test_template_method_testteardownraises_test_both_raise_teardown_wins",
-      "confidence_score": 1.0
+      "target": "tests_test_template_method_testteardownraises_test_both_raise_teardown_wins"
     },
     {
       "relation": "imports_from",
@@ -2580,9 +2580,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/template-pattern/src/aethon_template_pattern/__init__.py",
       "source_location": "L3",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_init_py",
-      "target": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_async_base_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_async_base_py"
     },
     {
       "relation": "imports_from",
@@ -2591,9 +2591,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/template-pattern/src/aethon_template_pattern/__init__.py",
       "source_location": "L4",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_init_py",
-      "target": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_base_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_base_py"
     },
     {
       "relation": "rationale_for",
@@ -2601,9 +2601,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/template-pattern/src/aethon_template_pattern/__init__.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_template_pattern_init_rationale_1",
-      "target": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_init_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_init_py"
     },
     {
       "relation": "rationale_for",
@@ -2622,9 +2622,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/template-pattern/src/aethon_template_pattern/async_base.py",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_async_base_py",
-      "target": "abc",
-      "confidence_score": 1.0
+      "target": "abc"
     },
     {
       "relation": "contains",
@@ -2632,9 +2632,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/template-pattern/src/aethon_template_pattern/async_base.py",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_async_base_py",
-      "target": "aethon_template_pattern_async_base_asynctemplatemethod",
-      "confidence_score": 1.0
+      "target": "aethon_template_pattern_async_base_asynctemplatemethod"
     },
     {
       "relation": "contains",
@@ -2642,9 +2642,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/template-pattern/src/aethon_template_pattern/async_base.py",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_async_base_py",
-      "target": "aethon_template_pattern_async_base_setup",
-      "confidence_score": 1.0
+      "target": "aethon_template_pattern_async_base_setup"
     },
     {
       "relation": "contains",
@@ -2652,9 +2652,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/template-pattern/src/aethon_template_pattern/async_base.py",
       "source_location": "L27",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_async_base_py",
-      "target": "aethon_template_pattern_async_base_execute",
-      "confidence_score": 1.0
+      "target": "aethon_template_pattern_async_base_execute"
     },
     {
       "relation": "contains",
@@ -2662,9 +2662,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/template-pattern/src/aethon_template_pattern/async_base.py",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_async_base_py",
-      "target": "aethon_template_pattern_async_base_teardown",
-      "confidence_score": 1.0
+      "target": "aethon_template_pattern_async_base_teardown"
     },
     {
       "relation": "rationale_for",
@@ -2672,9 +2672,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/template-pattern/src/aethon_template_pattern/async_base.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_template_pattern_async_base_rationale_1",
-      "target": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_async_base_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_async_base_py"
     },
     {
       "relation": "inherits",
@@ -2723,9 +2723,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/template-pattern/src/aethon_template_pattern/base.py",
       "source_location": "L5",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_base_py",
-      "target": "abc",
-      "confidence_score": 1.0
+      "target": "abc"
     },
     {
       "relation": "inherits",
@@ -2848,9 +2848,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/template-pattern/src/aethon_template_pattern/base.py",
       "source_location": "L9",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_base_py",
-      "target": "aethon_template_pattern_base_templatemethod",
-      "confidence_score": 1.0
+      "target": "aethon_template_pattern_base_templatemethod"
     },
     {
       "relation": "contains",
@@ -2858,9 +2858,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/template-pattern/src/aethon_template_pattern/base.py",
       "source_location": "L23",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_base_py",
-      "target": "aethon_template_pattern_base_setup",
-      "confidence_score": 1.0
+      "target": "aethon_template_pattern_base_setup"
     },
     {
       "relation": "contains",
@@ -2868,9 +2868,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/template-pattern/src/aethon_template_pattern/base.py",
       "source_location": "L27",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_base_py",
-      "target": "aethon_template_pattern_base_execute",
-      "confidence_score": 1.0
+      "target": "aethon_template_pattern_base_execute"
     },
     {
       "relation": "contains",
@@ -2878,9 +2878,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/template-pattern/src/aethon_template_pattern/base.py",
       "source_location": "L31",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_base_py",
-      "target": "aethon_template_pattern_base_teardown",
-      "confidence_score": 1.0
+      "target": "aethon_template_pattern_base_teardown"
     },
     {
       "relation": "rationale_for",
@@ -2888,9 +2888,9 @@
       "source_file": "/Users/concrain/aethon/infra/api/template-pattern/src/aethon_template_pattern/base.py",
       "source_location": "L1",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "aethon_template_pattern_base_rationale_1",
-      "target": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_base_py",
-      "confidence_score": 1.0
+      "target": "users_concrain_aethon_infra_api_template_pattern_src_aethon_template_pattern_base_py"
     },
     {
       "relation": "method",
@@ -3041,9 +3041,9 @@
       "source_file": "CHANGELOG.md",
       "source_location": "L19",
       "weight": 1.0,
+      "confidence_score": 1.0,
       "source": "template_pattern_changelog_0_1_0_2026_06_14",
-      "target": "template_pattern_changelog_fixed",
-      "confidence_score": 1.0
+      "target": "template_pattern_changelog_fixed"
     },
     {
       "relation": "contains",
