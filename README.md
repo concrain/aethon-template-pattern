@@ -87,7 +87,9 @@ graph TD
 |----------|----------|
 | `execute` succeeds | `teardown(ctx, None)` called, result returned |
 | `execute` raises | `teardown(ctx, error)` called, exception re-raised |
-| `teardown` raises | Original exception from `execute` propagates (teardown error lost) |
+| `setup` raises | `teardown` is NOT called (resources were never set up), exception propagates |
+| `teardown` raises (execute OK) | Teardown exception propagates |
+| Both `execute` and `teardown` raise | Teardown exception propagates; execute exception is available via `__context__` |
 | Missing abstract method | `TypeError` at instantiation -- cannot skip steps |
 
 ## Configuration

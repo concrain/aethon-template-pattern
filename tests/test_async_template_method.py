@@ -187,3 +187,84 @@ class TestAsyncTeardownReceivesNoneOnSuccess:
         t = AsyncRecordingTemplate()
         await t()
         assert t.teardown_error is None
+
+
+class TestAsyncSetupRaises:
+    """Test 9: when setup raises, teardown is NOT called (no resources to clean)."""
+
+    @pytest.mark.asyncio
+    async def test_teardown_not_called_on_setup_error(self) -> None:
+        class FailingSetupAsyncTemplate(AsyncTemplateMethod):
+            def __init__(self) -> None:
+                self.calls: list[str] = []
+
+            async def setup(self, ctx: dict[str, Any]) -> None:
+                self.calls.append("setup")
+                raise RuntimeError("setup failed")
+
+            async def execute(self, ctx: dict[str, Any]) -> Any:
+                self.calls.append("execute")
+                return None
+
+            async def teardown(self, ctx: dict[str, Any], error: BaseException | None) -> None:
+                self.calls.append("teardown")
+
+        t = FailingSetupAsyncTemplate()
+        with pytest.raises(RuntimeError, match="setup failed"):
+            await t()
+        assert t.calls == ["setup"]
+        assert "teardown" not in t.calls
+        assert "execute" not in t.calls
+
+
+class TestAsyncTeardownRaises:
+    """Test 10: when teardown raises and execute succeeded, teardown exception propagates."""
+
+    @pytest.mark.asyncio
+    async def test_teardown_exception_propagates_on_success(self) -> None:
+        class FailingTeardownAsyncTemplate(AsyncTemplateMethod):
+            def __init__(self) -> None:
+                self.calls: list[str] = []
+
+            async def setup(self, ctx: dict[str, Any]) -> None:
+                self.calls.append("setup")
+
+            async def execute(self, ctx: dict[str, Any]) -> Any:
+                self.calls.append("execute")
+                return "ok"
+
+            async def teardown(self, ctx: dict[str, Any], error: BaseException | None) -> None:
+                self.calls.append("teardown")
+                raise RuntimeError("teardown failed")
+
+        t = FailingTeardownAsyncTemplate()
+        with pytest.raises(RuntimeError, match="teardown failed"):
+            await t()
+        assert t.calls == ["setup", "execute", "teardown"]
+
+    @pytest.mark.asyncio
+    async def test_both_raise_teardown_wins(self) -> None:
+        """When both execute and teardown raise, teardown exception propagates;
+        execute exception is available via __context__."""
+
+        class BothFailAsyncTemplate(AsyncTemplateMethod):
+            def __init__(self) -> None:
+                self.calls: list[str] = []
+
+            async def setup(self, ctx: dict[str, Any]) -> None:
+                self.calls.append("setup")
+
+            async def execute(self, ctx: dict[str, Any]) -> Any:
+                self.calls.append("execute")
+                raise ValueError("execute failed")
+
+            async def teardown(self, ctx: dict[str, Any], error: BaseException | None) -> None:
+                self.calls.append("teardown")
+                raise RuntimeError("teardown failed")
+
+        t = BothFailAsyncTemplate()
+        with pytest.raises(RuntimeError, match="teardown failed") as exc_info:
+            await t()
+        assert t.calls == ["setup", "execute", "teardown"]
+        assert isinstance(exc_info.value.__context__, ValueError)
+        assert str(exc_info.value.__context__) == "execute failed"

@@ -181,3 +181,81 @@ class TestTeardownReceivesNoneOnSuccess:
         t = RecordingTemplate()
         t()
         assert t.teardown_error is None
+
+
+class TestSetupRaises:
+    """Test 9: when setup raises, teardown is NOT called (no resources to clean)."""
+
+    def test_teardown_not_called_on_setup_error(self) -> None:
+        class FailingSetupTemplate(TemplateMethod):
+            def __init__(self) -> None:
+                self.calls: list[str] = []
+
+            def setup(self, ctx: dict[str, Any]) -> None:
+                self.calls.append("setup")
+                raise RuntimeError("setup failed")
+
+            def execute(self, ctx: dict[str, Any]) -> Any:
+                self.calls.append("execute")
+                return None
+
+            def teardown(self, ctx: dict[str, Any], error: BaseException | None) -> None:
+                self.calls.append("teardown")
+
+        t = FailingSetupTemplate()
+        with pytest.raises(RuntimeError, match="setup failed"):
+            t()
+        assert t.calls == ["setup"]
+        assert "teardown" not in t.calls
+        assert "execute" not in t.calls
+
+
+class TestTeardownRaises:
+    """Test 10: when teardown raises and execute succeeded, teardown exception propagates."""
+
+    def test_teardown_exception_propagates_on_success(self) -> None:
+        class FailingTeardownTemplate(TemplateMethod):
+            def __init__(self) -> None:
+                self.calls: list[str] = []
+
+            def setup(self, ctx: dict[str, Any]) -> None:
+                self.calls.append("setup")
+
+            def execute(self, ctx: dict[str, Any]) -> Any:
+                self.calls.append("execute")
+                return "ok"
+
+            def teardown(self, ctx: dict[str, Any], error: BaseException | None) -> None:
+                self.calls.append("teardown")
+                raise RuntimeError("teardown failed")
+
+        t = FailingTeardownTemplate()
+        with pytest.raises(RuntimeError, match="teardown failed"):
+            t()
+        assert t.calls == ["setup", "execute", "teardown"]
+
+    def test_both_raise_teardown_wins(self) -> None:
+        """When both execute and teardown raise, teardown exception propagates;
+        execute exception is available via __context__."""
+
+        class BothFailTemplate(TemplateMethod):
+            def __init__(self) -> None:
+                self.calls: list[str] = []
+
+            def setup(self, ctx: dict[str, Any]) -> None:
+                self.calls.append("setup")
+
+            def execute(self, ctx: dict[str, Any]) -> Any:
+                self.calls.append("execute")
+                raise ValueError("execute failed")
+
+            def teardown(self, ctx: dict[str, Any], error: BaseException | None) -> None:
+                self.calls.append("teardown")
+                raise RuntimeError("teardown failed")
+
+        t = BothFailTemplate()
+        with pytest.raises(RuntimeError, match="teardown failed") as exc_info:
+            t()
+        assert t.calls == ["setup", "execute", "teardown"]
+        assert isinstance(exc_info.value.__context__, ValueError)
+        assert str(exc_info.value.__context__) == "execute failed"
