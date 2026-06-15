@@ -162,7 +162,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L61",
       "id": "tests_test_async_template_method_testasyncteardownonerror",
-      "community": 6,
+      "community": 16,
       "norm_label": "testasyncteardownonerror"
     },
     {
@@ -180,7 +180,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L73",
       "id": "tests_test_async_template_method_testasyncerrorpropagation",
-      "community": 16,
+      "community": 17,
       "norm_label": "testasyncerrorpropagation"
     },
     {
@@ -198,7 +198,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L85",
       "id": "tests_test_async_template_method_testasyncreturnvalue",
-      "community": 18,
+      "community": 6,
       "norm_label": "testasyncreturnvalue"
     },
     {
@@ -225,7 +225,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L101",
       "id": "tests_test_async_template_method_testasyncdefaultctx",
-      "community": 17,
+      "community": 18,
       "norm_label": "testasyncdefaultctx"
     },
     {
@@ -243,7 +243,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L111",
       "id": "tests_test_async_template_method_testasyncctxsharing",
-      "community": 12,
+      "community": 15,
       "norm_label": "testasyncctxsharing"
     },
     {
@@ -297,7 +297,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L182",
       "id": "tests_test_async_template_method_testasyncteardownreceivesnoneonsuccess",
-      "community": 15,
+      "community": 12,
       "norm_label": "testasyncteardownreceivesnoneonsuccess"
     },
     {
@@ -396,7 +396,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L62",
       "id": "tests_test_async_template_method_rationale_62",
-      "community": 6,
+      "community": 16,
       "norm_label": "test 2: teardown is called even when execute raises."
     },
     {
@@ -405,7 +405,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L74",
       "id": "tests_test_async_template_method_rationale_74",
-      "community": 16,
+      "community": 17,
       "norm_label": "test 3: the original exception from execute propagates after teardown."
     },
     {
@@ -414,7 +414,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L86",
       "id": "tests_test_async_template_method_rationale_86",
-      "community": 18,
+      "community": 6,
       "norm_label": "test 4: return value from execute is forwarded by __call__."
     },
     {
@@ -423,7 +423,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L102",
       "id": "tests_test_async_template_method_rationale_102",
-      "community": 17,
+      "community": 18,
       "norm_label": "test 5: calling with no ctx creates an empty dict."
     },
     {
@@ -432,7 +432,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L112",
       "id": "tests_test_async_template_method_rationale_112",
-      "community": 12,
+      "community": 15,
       "norm_label": "test 6: ctx is shared across setup, execute, and teardown."
     },
     {
@@ -450,7 +450,7 @@
       "source_file": "tests/test_async_template_method.py",
       "source_location": "L183",
       "id": "tests_test_async_template_method_rationale_183",
-      "community": 15,
+      "community": 12,
       "norm_label": "test 8: teardown receives error=none when execute succeeds."
     },
     {
@@ -3219,5 +3219,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "dd7893f9b6d779046861d7cf3ce62a210d0765f3"
+  "built_at_commit": "34d527e3523bb9e72797f27a3c0cb702dff86baa"
 }

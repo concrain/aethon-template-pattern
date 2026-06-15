@@ -10,7 +10,7 @@
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `dd7893f9`
+- Built from commit: `34d527e3`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -90,7 +90,7 @@ Nodes (8): ABC, AsyncTemplateMethod, execute(), Template Method pattern — asyn
 
 ### Community 6 - "Community 6"
 Cohesion: 0.2
-Nodes (5): Unit tests for AsyncTemplateMethod ABC — async variant., Test 10: when teardown raises and execute succeeded, teardown exception propagat, Test 2: teardown is called even when execute raises., TestAsyncTeardownOnError, TestAsyncTeardownRaises
+Nodes (5): Unit tests for AsyncTemplateMethod ABC — async variant., Test 10: when teardown raises and execute succeeded, teardown exception propagat, Test 4: return value from execute is forwarded by __call__., TestAsyncReturnValue, TestAsyncTeardownRaises
 
 ### Community 7 - "Community 7"
 Cohesion: 0.22
