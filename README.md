@@ -1,3 +1,9 @@
+---
+module: infra/sidecar/template-pattern
+type: library
+owner: god-node
+---
+
 # aethon-template-pattern
 
 Template Method pattern -- ABC with setup/execute/teardown sequence and try/finally teardown guarantee.
