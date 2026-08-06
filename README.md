@@ -2,6 +2,7 @@
 module: infra/sidecar/template-pattern
 type: library
 owner: god-node
+last-verified: 2026-08-06
 ---
 
 # aethon-template-pattern
