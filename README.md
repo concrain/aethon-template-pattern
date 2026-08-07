@@ -2,6 +2,8 @@
 module: infra/sidecar/template-pattern
 type: library
 owner: god-node
+depends: []
+consumers: [infra/sidecar/chassis]
 last-verified: 2026-08-06
 ---
 
