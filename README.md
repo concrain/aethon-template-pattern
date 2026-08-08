@@ -110,3 +110,6 @@ No configuration required. Pure pattern -- no env vars, no external dependencies
 ```
 graphify-out/GRAPH_REPORT.md
 ```
+
+
+Last verified: 2026-08-08
