@@ -21,6 +21,6 @@ pyright = ">=1.1"
 default = { features = ["dev"], solve-group = "default" }
 
 [tasks]
-test = "pytest tests/ -v --cov=aethon_template_pattern --cov-report=term-missing --cov-fail-under=95"
+test = "pytest tests/ -v --cov=aethon_template_pattern --cov-report=term-missing --cov-report=json --cov-fail-under=95"
 lint = "ruff check src/"
 typecheck = "pyright src/"
