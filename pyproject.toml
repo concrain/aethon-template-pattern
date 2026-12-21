@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "aethon-template-pattern"
-version = "0.1.0"
+version = "0.1.1"
 description = "Template Method pattern — ABC with setup/execute/teardown sequence and try/finally teardown guarantee."
 requires-python = "==3.13.*"
 dependencies = []
