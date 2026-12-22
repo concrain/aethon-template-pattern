@@ -3,6 +3,7 @@ requires = ["hatchling==1.27.0"]
 build-backend = "hatchling.build"
 
 [project]
+license = "MIT"
 name = "aethon-template-pattern"
 version = "0.1.1"
 description = "Template Method pattern — ABC with setup/execute/teardown sequence and try/finally teardown guarantee."
