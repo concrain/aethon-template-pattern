@@ -18,17 +18,21 @@ Any service that needs a structured lifecycle (setup resources, run logic, guara
 
 ## Install
 
+This package is part of the aethon sidecar family. Clone it beside the other packages with the one-command bootstrap in the [aethon-chassis README](https://github.com/concrain/aethon-chassis#workspace-layout), then add it to your `pixi.toml` as a path dependency:
+
 ```toml
-# pixi.toml
 [pypi-dependencies]
 aethon-template-pattern = { path = "../template-pattern", editable = true }
 ```
 
-Or via the chassis (recommended):
+Or take it through the chassis, which re-exports every sidecar from one install:
 
-```python
-from aethon_chassis import TemplateMethod, AsyncTemplateMethod
+```toml
+[pypi-dependencies]
+aethon-chassis = { path = "../chassis", editable = true }
 ```
+
+Source: https://github.com/concrain/aethon-template-pattern
 
 ## Public API
 
