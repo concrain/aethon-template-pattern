@@ -2,7 +2,7 @@
 
 A tiny, tested Template Method base class: `setup → execute → teardown`, with teardown guaranteed by `try/finally`. Sync and async.
 
-![Python 3.13](https://img.shields.io/badge/python-3.13-blue) ![pixi](https://img.shields.io/badge/built%20with-pixi-yellow) ![coverage 100%](https://img.shields.io/badge/coverage-100%25-brightgreen) ![MIT](https://img.shields.io/badge/license-MIT-green)
+![Python 3.13](https://img.shields.io/badge/python-3.13-blue) ![pixi](https://img.shields.io/badge/built%20with-pixi-yellow) ![MIT](https://img.shields.io/badge/license-MIT-green)
 
 ## Why
 
