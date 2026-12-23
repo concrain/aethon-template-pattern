@@ -52,7 +52,7 @@ result = await AsyncQuery()()
 ## How it works
 
 ```mermaid
-flowchart LR
+flowchart TD
     call["op()"] --> setup --> execute
     execute -- ok --> td1["teardown(ctx, None)"] --> ret[return result]
     execute -- raises --> td2["teardown(ctx, error)"] --> rr[re-raise]
