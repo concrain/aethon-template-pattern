@@ -1,52 +1,29 @@
----
-module: infra/sidecar/template-pattern
-type: library
-owner: god-node
-depends: []
-consumers: [infra/sidecar/chassis]
-related: [rules:rule:test-coverage-gates]
-last-verified: 2026-12-21T12:12:36Z
----
-
 # aethon-template-pattern
 
-Template Method pattern -- ABC with setup/execute/teardown sequence and try/finally teardown guarantee.
+A tiny, tested Template Method base class: `setup → execute → teardown`, with teardown guaranteed by `try/finally`. Sync and async.
 
-## What breaks without this?
+![Python 3.13](https://img.shields.io/badge/python-3.13-blue) ![pixi](https://img.shields.io/badge/built%20with-pixi-yellow) ![coverage 100%](https://img.shields.io/badge/coverage-100%25-brightgreen) ![MIT](https://img.shields.io/badge/license-MIT-green)
 
-Any service that needs a structured lifecycle (setup resources, run logic, guarantee cleanup) must re-implement the try/finally boilerplate every time. This package provides the pattern once, tested, with both sync and async variants.
+## Why
+
+Every operation that acquires something (a connection, a lock, a temp dir), does work, and must release it ends up re-implementing the same `try/finally` block, and sooner or later one of them forgets the `finally`. This package is that block, written once, with the error-path behaviour pinned down by tests.
 
 ## Install
 
-This package is part of the aethon sidecar family. Clone it beside the other packages with the one-command bootstrap in the [aethon-chassis README](https://github.com/concrain/aethon-chassis#workspace-layout), then add it to your `pixi.toml` as a path dependency:
-
 ```toml
+# pixi.toml
 [pypi-dependencies]
 aethon-template-pattern = { path = "../template-pattern", editable = true }
 ```
 
-Or take it through the chassis, which re-exports every sidecar from one install:
+Part of the [aethon sidecar family](https://github.com/concrain/aethon-chassis); the chassis README has a one-command bootstrap that clones every package into the expected layout. No runtime dependencies.
 
-```toml
-[pypi-dependencies]
-aethon-chassis = { path = "../chassis", editable = true }
-```
-
-Source: https://github.com/concrain/aethon-template-pattern
-
-## Public API
-
-| Symbol | Type | Description |
-|--------|------|-------------|
-| `TemplateMethod` | ABC | Sync template method with setup/execute/teardown guarantee |
-| `AsyncTemplateMethod` | ABC | Async variant with the same contract |
-
-## Usage
+## Quick start
 
 ```python
 from aethon_template_pattern import TemplateMethod
 
-class MyOperation(TemplateMethod):
+class Query(TemplateMethod):
     def setup(self, ctx):
         ctx["conn"] = open_connection()
 
@@ -56,68 +33,59 @@ class MyOperation(TemplateMethod):
     def teardown(self, ctx, error):
         ctx["conn"].close()
 
-result = MyOperation()()  # setup -> execute -> teardown (guaranteed)
+result = Query()()        # setup → execute → teardown, always
 ```
 
-Async variant:
+Async is the same contract with `await`:
 
 ```python
 from aethon_template_pattern import AsyncTemplateMethod
 
-class MyAsyncOperation(AsyncTemplateMethod):
-    async def setup(self, ctx):
-        ctx["conn"] = await open_connection()
+class AsyncQuery(AsyncTemplateMethod):
+    async def setup(self, ctx): ...
+    async def execute(self, ctx): ...
+    async def teardown(self, ctx, error): ...
 
-    async def execute(self, ctx):
-        return await ctx["conn"].query("SELECT 1")
-
-    async def teardown(self, ctx, error):
-        await ctx["conn"].close()
-
-result = await MyAsyncOperation()()
+result = await AsyncQuery()()
 ```
 
 ## How it works
 
 ```mermaid
-graph TD
-    A[caller] -->|"__call__(ctx)"| B[TemplateMethod]
-    B --> C[setup]
-    C --> D[execute]
-    D --> E{error?}
-    E -->|no| F["teardown(ctx, None)"]
-    E -->|yes| G["teardown(ctx, error)"]
-    G --> H[re-raise]
-    F --> I[return result]
-
-    subgraph aethon-chassis
-        J[re-export] --> B
-    end
+flowchart LR
+    call["op()"] --> setup --> execute
+    execute -- ok --> td1["teardown(ctx, None)"] --> ret[return result]
+    execute -- raises --> td2["teardown(ctx, error)"] --> rr[re-raise]
 ```
 
-## Error handling
+`ctx` is a plain dict created per call and handed to all three steps. `teardown` receives the exception from `execute` (or `None`) so it can decide what to clean up.
 
-| Scenario | Behavior |
-|----------|----------|
-| `execute` succeeds | `teardown(ctx, None)` called, result returned |
-| `execute` raises | `teardown(ctx, error)` called, exception re-raised |
-| `setup` raises | `teardown` is NOT called (resources were never set up), exception propagates |
-| `teardown` raises (execute OK) | Teardown exception propagates |
-| Both `execute` and `teardown` raise | Teardown exception propagates; execute exception is available via `__context__` |
-| Missing abstract method | `TypeError` at instantiation -- cannot skip steps |
+## Behaviour on errors
 
-## Configuration
+| Scenario | What happens |
+|---|---|
+| `execute` succeeds | `teardown(ctx, None)` runs, result is returned |
+| `execute` raises | `teardown(ctx, error)` runs, then the exception is re-raised |
+| `setup` raises | `teardown` is **not** called (nothing was set up); exception propagates |
+| `teardown` raises after a successful `execute` | the teardown exception propagates |
+| both `execute` and `teardown` raise | the teardown exception propagates; the original is on `__context__` |
+| a step is not implemented | `TypeError` at instantiation, as with any ABC |
 
-No configuration required. Pure pattern -- no env vars, no external dependencies.
+## API
 
-## Graphify
+| Symbol | Kind | Notes |
+|---|---|---|
+| `TemplateMethod` | ABC | `setup(ctx)`, `execute(ctx) -> T`, `teardown(ctx, error)`; call the instance to run |
+| `AsyncTemplateMethod` | ABC | same three methods as coroutines; `await instance()` |
 
+## Development
+
+```bash
+pixi install
+pixi run test        # pytest, coverage gate
+pixi run lint        # ruff
+pixi run typecheck   # pyright
 ```
-graphify-out/GRAPH_REPORT.md
-```
-
-
-Last verified: 2026-08-24
 
 ## License
 
