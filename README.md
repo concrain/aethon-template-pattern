@@ -1,10 +1,10 @@
 # aethon-template-pattern
 
-A tiny, tested Template Method base class: `setup → execute → teardown`, with teardown guaranteed by `try/finally`. Sync and async.
+A tiny, stateless Template Method base class: `setup → execute → teardown`, with teardown guaranteed by `try/finally`. Sync and async, no dependencies.
 
 ![Python 3.13](https://img.shields.io/badge/python-3.13-blue) ![pixi](https://img.shields.io/badge/built%20with-pixi-yellow) ![MIT](https://img.shields.io/badge/license-MIT-green)
 
-## Why
+## What this solves
 
 Every operation that acquires something (a connection, a lock, a temp dir), does work, and must release it ends up re-implementing the same `try/finally` block, and sooner or later one of them forgets the `finally`. This package is that block, written once, with the error-path behaviour pinned down by tests.
 
